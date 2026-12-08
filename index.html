@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shifa! 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #240b36 0%, #0d0216 100%);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* सभी पेजों के लिए कॉमन कार्ड स्टाइल */
+        .page-card {
+            display: none;
+            z-index: 20;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 28px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 0, 128, 0.25);
+            animation: zoomIn 0.6s ease forwards;
+        }
+
+        /* पेज 1: गिफ्ट बॉक्स */
+        #page-1 {
+            display: block;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            font-size: 100px;
+            animation: bounce 1.5s infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 0, 128, 0.85));
+        }
+
+        .tap-text {
+            margin-top: 18px;
+            font-size: 1.2rem;
+            color: #ff99cc;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* बड़े Cursive हेडिंग और मैसेज */
+        h1 {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+            margin-bottom: 5px;
+        }
+
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+        }
+
+        .cake-icon {
+            font-size: 65px;
+            margin: 10px 0 18px;
+            display: inline-block;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        /* बड़ा Cursive मैसेज स्टाइल */
+        .cursive-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.85rem;
+            line-height: 1.55;
+            color: #fff5f8;
+            margin-bottom: 22px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* पेज 3: फोटो गैलरी (Full 720x1280 Fit) */
+        .photo-box {
+            margin: 10px 0 20px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .photo-box img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .photo-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .photo-btn:hover {
+            background: #ff007f;
+        }
+
+        .photo-caption {
+            font-size: 0.9rem;
+            color: #ff99cc;
+            font-weight: 500;
+        }
+
+        /* बटन स्टाइल */
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff007f, #ff6b6b);
+            border: none;
+            padding: 12px 28px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .btn-next:hover {
+            transform: scale(1.06);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 11px 20px;
+            color: white;
+            font-size: 0.92rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .signature {
+            margin-top: 22px;
+            font-size: 0.85rem;
+            color: #ffb3d9;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .balloon {
+            position: fixed;
+            bottom: -80px;
+            font-size: 36px;
+            animation: flyUp linear infinite;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.75); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Mysore.mp3 Song -->
+    <audio id="bg-music" loop>
+        <source src="Mysore.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- पेज 1: गिफ्ट बॉक्स -->
+    <div id="page-1" class="page-card" onclick="goToPage2()">
+        <div class="gift-box">🎁</div>
+        <div class="tap-text">Shifa, surprise kholne ke liye yahan tap karo ✨</div>
+    </div>
+
+    <!-- पेज 2: हैप्पी बर्थडे विश (बड़े Cursive में) + Next Page बटन -->
+    <div id="page-2" class="page-card">
+        <h1>Happy Birthday</h1>
+        <div class="name">Meri Jaan Shifa ❤️</div>
+        
+        <div class="cake-icon">🎂</div>
+
+        <p class="cursive-message">
+            Happy Birthday Meri Jaan! 🎂✨ Aaj ka din tumhari life me dher sari khushiyan, muskurahat aur sukoon lekar aaye. Tum meri zindagi ka sabse pyara hissa ho! ❤️
+        </p>
+
+        <div class="controls">
+            <button class="btn-next" onclick="goToPage3()">Next Page ➡️</button>
+        </div>
+    </div>
+
+    <!-- पेज 3: फोटो स्लाइडशो + ढेर सारी बर्थडे विशेज -->
+    <div id="page-3" class="page-card">
+        <div class="name" style="margin-bottom: 10px;">Sweet Memories 📸❤️</div>
+
+        <!-- 4 Full Photos + Manual Controls -->
+        <div class="photo-box">
+            <img id="slide-img" src="IMG1 (1).jpg" alt="Shifa Photo">
+            <div class="photo-nav">
+                <button class="photo-btn" onclick="prevPhoto()" title="Pichhli Photo">❮</button>
+                <div class="photo-caption" id="photo-counter">Photo 1 / 4 ❤️</div>
+                <button class="photo-btn" onclick="nextPhoto()" title="Agli Photo">❯</button>
+            </div>
+        </div>
+
+        <!-- ढेर सारी प्यारी विशेज (बड़े Cursive में) -->
+        <p class="cursive-message">
+            Allah kare tumhare sare sapne pure hon, tum hamesha aise hi hasti-muskurati raho aur kabhi koi gham tumhare paas na aaye. Meri har dua har pal sirf tumhare liye hai. Once again Happy Birthday Shifa, Love You So Much! 💖🌹✨
+        </p>
+
+        <div class="controls">
+            <button class="btn-secondary" onclick="backToPage2()">⬅️ Back</button>
+            <button class="btn-next" onclick="launchConfetti()">Celebrate 🎉</button>
+            <button class="btn-secondary" id="music-btn" onclick="toggleMusic()">Music Roko ⏸️</button>
+        </div>
+
+        <div class="signature">Made with ❤️ only for Shifa</div>
+    </div>
+
+    <script>
+        const photos = [
+            "IMG1 (1).jpg",
+            "IMG1 (2).jpg",
+            "IMG1 (3).jpg",
+            "IMG1 (4).jpg"
+        ];
+        let photoIndex = 0;
+        let slideshowInterval = null;
+        const music = document.getElementById('bg-music');
+
+        // पेज 1 से पेज 2 पर जाने के लिए
+        function goToPage2() {
+            document.getElementById('page-1').style.display = 'none';
+            document.getElementById('page-2').style.display = 'block';
+
+            music.play().catch(err => console.log("Music play issue:", err));
+            launchConfetti();
+            createBalloons();
+        }
+
+        // पेज 2 से पेज 3 (Photos + Final Wishes) पर जाने के लिए
+        function goToPage3() {
+            document.getElementById('page-2').style.display = 'none';
+            document.getElementById('page-3').style.display = 'block';
+
+            launchConfetti();
+            startSlideshow();
+        }
+
+        // पेज 3 से वापस पेज 2 पर जाने के लिए
+        function backToPage2() {
+            document.getElementById('page-3').style.display = 'none';
+            document.getElementById('page-2').style.display = 'block';
+        }
+
+        function updatePhotoDisplay() {
+            const img = document.getElementById('slide-img');
+            const counter = document.getElementById('photo-counter');
+            
+            img.style.opacity = 0;
+            setTimeout(() => {
+                img.src = photos[photoIndex];
+                counter.innerText = "Photo " + (photoIndex + 1) + " / " + photos.length + " ❤️";
+                img.style.opacity = 1;
+            }, 200);
+        }
+
+        function nextPhoto() {
+            photoIndex = (photoIndex + 1) % photos.length;
+            updatePhotoDisplay();
+            resetSlideshowTimer();
+        }
+
+        function prevPhoto() {
+            photoIndex = (photoIndex - 1 + photos.length) % photos.length;
+            updatePhotoDisplay();
+            resetSlideshowTimer();
+        }
+
+        function startSlideshow() {
+            if (slideshowInterval) clearInterval(slideshowInterval);
+            slideshowInterval = setInterval(() => {
+                photoIndex = (photoIndex + 1) % photos.length;
+                updatePhotoDisplay();
+            }, 3500);
+        }
+
+        function resetSlideshowTimer() {
+            startSlideshow();
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('music-btn');
+            if (music.paused) {
+                music.play();
+                btn.innerText = "Music Roko ⏸️";
+            } else {
+                music.pause();
+                btn.innerText = "Music Chalao ▶️";
+            }
+        }
+
+        function createBalloons() {
+            const icons = ['🎈', '💖', '✨', '🎊', '❤️', '💕'];
+            setInterval(() => {
+                const b = document.createElement('div');
+                b.classList.add('balloon');
+                b.innerText = icons[Math.floor(Math.random() * icons.length)];
+                b.style.left = Math.random() * 90 + 'vw';
+                b.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 8000);
+            }, 450);
+        }
+
+        // Confetti आतिशबाजी
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#ff007f', '#ffbe0b', '#fb5607', '#8338ec', '#3a86ff', '#06d6a0'];
+
+        function launchConfetti() {
+            for (let i = 0; i < 160; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    r: Math.random() * 6 + 3,
+                    dx: (Math.random() - 0.5) * 20,
+                    dy: (Math.random() - 0.5) * 20 - 6,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.x += p.dx;
+                p.y += p.dy;
+                p.dy += 0.35;
+                p.dx *= 0.98;
+
+                ctx.beginPath();
+                ctx.fillStyle = p.color;
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (p.y > canvas.height) particles.splice(idx, 1);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        animateConfetti();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
